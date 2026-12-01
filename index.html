@@ -1116,20 +1116,21 @@ const NET={role:null,peer:null,conns:[],started:false,code:''};window.NET=NET;
 const _pn=performance.now.bind(performance);let clk=0;performance.now=()=>_pn()+clk;
 const KS='abcdefghjkmnpqrstuvwxyz'.length;
 function say(t){const e=document.getElementById('er')||document.getElementById('net');if(e)e.innerHTML=t}
-function upd(){const e=document.getElementById('net');if(e)e.innerHTML='Código: <b style="letter-spacing:4px;color:#ffd166">'+S.code+'</b> · Jugadores conectados: <b>'+(1+NET.conns.length)+'</b><br>Tus amigos abren el juego, pulsan <i>Online → Unirse</i> y escriben el código.'}
+function upd(){const e=document.getElementById('net');if(!e)return;const n=NET.conns.length,st=NET.err?'<b style="color:#ff8a8a">⚠ '+NET.err+'</b>':NET.open?'<b style="color:#9be564">✅ Sala abierta: tus amigos ya pueden unirse</b>':'⏳ Abriendo la sala…';
+ e.innerHTML=st+'<br>Código: <b style="letter-spacing:4px;color:#ffd166">'+S.code+'</b> · Conectados: <b>'+(1+n)+'</b><br>'+Array.from({length:Math.max(S.size,1+n)},(_,k)=>'<span style="color:'+PC[k]+'">● J'+(k+1)+' — '+(k===0?'Tú (anfitrión)':k<=n?'Amigo conectado ✅':'Aliado IA (si no entra nadie)')+'</span>').join('<br>')+'<br>Tus amigos abren el juego, pulsan <i>Online → Unirse</i> y escriben el código.'}
 function send(c,o){try{if(c&&c.open)c.send(JSON.stringify(o))}catch(e){}}
 function hostOpen(){
- if(typeof Peer==='undefined'){say('No se pudo cargar PeerJS (¿sin internet?).');return}
- if(NET.peer&&NET.code===S.code)return;
+ if(NET.peer&&NET.code===S.code)return;NET.err=null;NET.open=false;
+ if(typeof Peer==='undefined'){NET.err='No se pudo cargar PeerJS (¿sin internet?).';upd();return}
  try{NET.peer&&NET.peer.destroy()}catch(e){}
  NET.role='host';NET.conns=[];NET.started=false;NET.code=S.code;
  const pr=NET.peer=new Peer('aldoria-'+S.code);
- pr.on('open',upd);
- pr.on('error',e=>{if(e.type==='unavailable-id'){S.code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');NET.peer=null;menu()}else say('Error de conexión: '+e.type)});
+ pr.on('open',()=>{NET.open=true;NET.err=null;upd()});pr.on('disconnected',()=>{NET.open=false;NET.err='Se perdió la conexión con el servidor de salas. Reintentando…';upd();try{pr.reconnect()}catch(e){}});
+ pr.on('error',e=>{if(e.type==='unavailable-id'){S.code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');NET.peer=null;menu()}else{NET.err='Error de conexión ('+e.type+'). Prueba a recargar la página.';upd()}});
  pr.on('connection',c=>{c.on('open',()=>{if(state!=='menu'||NET.started||NET.conns.length>=7){send(c,{t:'full'});setTimeout(()=>c.close(),300);return}
-  NET.conns.push(c);upd();NET.conns.forEach(q=>send(q,{t:'lobby',n:1+NET.conns.length}));
+  NET.conns.push(c);menu();NET.conns.forEach(q=>send(q,{t:'lobby',n:1+NET.conns.length}));
   c.on('data',d=>{if(!NET.started)return;let m;try{m=JSON.parse(d)}catch(e){return}const i=NET.conns.indexOf(c)+1,K=CTL[i];if(m.t==='k'&&K&&P[i]&&!P[i].ai){KEYS[K.u]=!!m.u;KEYS[K.d]=!!m.d;KEYS[K.l]=!!m.l;KEYS[K.r]=!!m.r;KEYS[K.a]=!!m.a;KEYS[K.p]=!!m.p}});
-  c.on('close',()=>{if(!NET.started){NET.conns=NET.conns.filter(q=>q!==c);upd();NET.conns.forEach(q=>send(q,{t:'lobby',n:1+NET.conns.length}))}else{const i=NET.conns.indexOf(c)+1;if(P[i])P[i].ai=true}})})});
+  c.on('close',()=>{if(!NET.started){NET.conns=NET.conns.filter(q=>q!==c);menu();NET.conns.forEach(q=>send(q,{t:'lobby',n:1+NET.conns.length}))}else{const i=NET.conns.indexOf(c)+1;if(P[i])P[i].ai=true}})})});
 }
 function hostGo(){
  const h=1+NET.conns.length;S.mode='online';S.humans=h;S.total=Math.max(S.size,h);players=S.total;
@@ -1157,7 +1158,7 @@ function apply(m){
 window.__apply=m=>apply(typeof m==='string'?JSON.parse(m):m);
 function join(code){
  if(typeof Peer==='undefined'){say('No se pudo cargar PeerJS (¿sin internet?).');return}
- say('Conectando…');const pr=NET.peer=new Peer();NET.role='guest';
+ say('Conectando…');const pr=NET.peer=new Peer();NET.role='guest';setTimeout(()=>{if(!ready&&!(NET.conn&&NET.conn.open))say('No se pudo conectar. Revisa el código, que el anfitrión siga en la pantalla de la sala, y prueba sin VPN o con otra red (wifi o datos).')},15000);
  pr.on('error',e=>say(e.type==='peer-unavailable'?'No existe ninguna sala con ese código.':'Error de conexión: '+e.type));
  pr.on('open',()=>{const c=NET.conn=pr.connect('aldoria-'+code);
   c.on('open',()=>say('✅ Conectado a la sala <b>'+code+'</b>. Esperando a que el anfitrión empiece…'));
@@ -1165,7 +1166,7 @@ function join(code){
   c.on('close',()=>{if(ready){alert('El anfitrión se desconectó.');location.reload()}else say('Se cerró la conexión.')})})}
 /* ---- pantallas ---- */
 const _m=menu;menu=function(){_m();
- if(scr==='room'){panel.insertAdjacentHTML('beforeend','<p class="help" id="net"></p>');hostOpen();upd();
+ if(scr==='room'){panel.querySelectorAll('p.help').forEach(e=>{if(e.textContent.indexOf('Prototipo')===0)e.remove()});panel.querySelectorAll('.help').forEach(x=>x.remove());panel.querySelectorAll('div[style*="max-width:420px"]').forEach(x=>x.remove());const nav=panel.querySelector('.nav');nav.insertAdjacentHTML('beforebegin','<p class="help" id="net" style="line-height:1.7"></p>');hostOpen();upd();
   const ok=document.getElementById('ok');if(ok){ok.textContent='Empezar partida';ok.onclick=hostGo}}
  else if(scr==='join'){const ok=document.getElementById('ok');if(ok)ok.onclick=()=>{const c=(document.getElementById('cd').value||'').trim().toUpperCase();if(c.length<5){say('Escribe el código de 5 letras.');return}join(c)}}};
 })();
