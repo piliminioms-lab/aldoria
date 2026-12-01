@@ -1156,7 +1156,7 @@ function hostOpen(){
  pr.on('error',e=>{if(e.type==='unavailable-id'){S.code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');NET.peer=null;menu()}else{NET.err='Error de conexión ('+e.type+'). Prueba a recargar la página.';upd()}});
  pr.on('connection',c=>{c.on('open',()=>{if(state!=='menu'||NET.started||NET.locked||NET.conns.length>=7){send(c,{t:'full'});setTimeout(()=>c.close(),300);return}
   NET.conns.push(c);menu();NET.conns.forEach(q=>send(q,{t:'lobby',n:1+NET.conns.length}));
-  c.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}const i=NET.conns.indexOf(c)+1,K=CTL[i];if(m.t==='pick'){c._pick=m.c|0;upd();return}if(!NET.started)return;if(m.t==='k'&&K&&P[i]&&!P[i].ai){KEYS[K.u]=!!m.u;KEYS[K.d]=!!m.d;KEYS[K.l]=!!m.l;KEYS[K.r]=!!m.r;KEYS[K.a]=!!m.a;KEYS[K.p]=!!m.p}});
+  c.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}const i=NET.conns.indexOf(c)+1,K=CTL[i];if(m.t==='pick'){c._pick=m.c|0;upd();return}if(!NET.started)return;if(m.t==='k'&&K&&P[i]&&!P[i].ai){P[i]._mx=m.mx;P[i]._my=m.my;KEYS[K.u]=!!m.u;KEYS[K.d]=!!m.d;KEYS[K.l]=!!m.l;KEYS[K.r]=!!m.r;KEYS[K.a]=!!m.a;KEYS[K.p]=!!m.p}});
   c.on('close',()=>{if(!NET.started){NET.conns=NET.conns.filter(q=>q!==c);menu();NET.conns.forEach(q=>send(q,{t:'lobby',n:1+NET.conns.length}))}else{const i=NET.conns.indexOf(c)+1;if(P[i])P[i].ai=true}})})});
 }
 function hostGo(){NET.locked=true;NET.conns.forEach(c=>send(c,{t:'wait'}));const h=1+NET.conns.length;S.mode='online';S.humans=h;S.total=Math.max(S.size,h);players=1;ms=1;menu()}
@@ -1171,7 +1171,7 @@ const _s=snap;
 let ready=false,lastK='';
 function apply(m){
  if(!ready){ready=true;clk+=m.n-now();last=now();update=function(){};cineNext=function(){};ov.classList.add('off');try{mm.hidden=true}catch(e){}S.mode='online';
-  setInterval(()=>{const k=JSON.stringify({u:KEYS.w||KEYS.arrowup,d:KEYS.s||KEYS.arrowdown,l:KEYS.a||KEYS.arrowleft,r:KEYS.d||KEYS.arrowright,a:KEYS.f||KEYS.k||KEYS[' ']||MS.l,p:KEYS.g||KEYS.l||MS.r});if(k!==lastK||Math.random()<.1){lastK=k;send(NET.conn,Object.assign({t:'k'},JSON.parse(k)))}},33)}
+  setInterval(()=>{const k=JSON.stringify({u:KEYS.w||KEYS.arrowup,d:KEYS.s||KEYS.arrowdown,l:KEYS.a||KEYS.arrowleft,r:KEYS.d||KEYS.arrowright,a:KEYS.f||KEYS.k||KEYS[' ']||MS.l,p:KEYS.g||KEYS.l||MS.r,mx:MS.on?Math.round(MS.x):null,my:MS.on?Math.round(MS.y):null});if(k!==lastK||Math.random()<.1){lastK=k;send(NET.conn,Object.assign({t:'k'},JSON.parse(k)))}},33)}
  sel=m.sel;lv=m.lv;queue=m.queue;boss=m.boss;banner=m.bn;curse=m.curse;shk=m.shk;reach=m.reach;
  P=m.P;P.forEach(p=>p.c=CH[sel[p.i]]);E=m.E;E.forEach(e=>{if(!e.d)e.d=T[e.t]});B=m.B;PK=m.PK;R=m.R;FX=m.FX||[];
  Object.assign(S,m.S);S.cur=ST[S.i]||S.cur;players=P.length;
@@ -1179,8 +1179,8 @@ function apply(m){
  else if(m.st==='over'){if(state!=='over'){state='over';ov.classList.remove('off');panel.innerHTML='<h1>Fin de la partida</h1><p class="sub">El anfitrión terminó o perdisteis la partida.</p><button class="go" id="go">Volver al menú</button>';document.getElementById('go').onclick=()=>location.reload()}}
  else{if(state==='cine')CN=null;state='play'}}
 window.__apply=m=>apply(typeof m==='string'?JSON.parse(m):m);
-function chooser(code){panel.innerHTML='<h1>Aldoria: Reino de Sombras</h1><p class="sub">Sala <b style="letter-spacing:4px;color:#ffd166">'+code+'</b> · Elige tu personaje</p><div id="cg" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px;margin:0 auto"></div><p class="help" id="er" style="margin-top:10px"></p>';
- const gd=document.getElementById('cg');CH.forEach((c,i)=>{const b=document.createElement('button');b.style.cssText='width:96px;padding:6px;background:#1a140e;border:2px solid #5a4632;color:#f2dfb2;cursor:pointer;font:700 12px Cinzel,serif';b.innerHTML='<div style="height:64px;display:flex;align-items:flex-end;justify-content:center">'+AV[i].replace('<img','<img style="max-height:64px;max-width:64px;image-rendering:pixelated"')+'</div>'+c.n;b.onclick=()=>{[...gd.children].forEach((x,k)=>x.style.borderColor=k===i?'#ffd166':'#5a4632');send(NET.conn,{t:'pick',c:i});say('✅ Has elegido <b>'+c.n+'</b>. Esperando al anfitrión…')};gd.appendChild(b)});
+function chooser(code){panel.innerHTML='<h1>Aldoria: Reino de Sombras</h1><p class="sub">Sala <b style="letter-spacing:4px;color:#ffd166">'+code+'</b> · Elige tu personaje</p><div class="cards" id="cg"></div><p class="help" id="er" style="margin-top:10px"></p>';
+ const gd=document.getElementById('cg');CH.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML='<span class="em">'+AV[i]+'</span><b>'+c.n+'</b><small>'+c.st+'</small><i>'+(c.mel?'⚔ Cuerpo a cuerpo':'➶ A distancia')+'<br>Poder: '+c.pw+'</i>';b.onclick=()=>{[...gd.children].forEach((x,k)=>x.classList.toggle('on',k===i));send(NET.conn,{t:'pick',c:i});say('✅ Has elegido <b>'+c.n+'</b>. Esperando al anfitrión…')};gd.appendChild(b)});
  say('Conectado ✅. Elige tu personaje (si no eliges, te tocará uno al azar).')}
 function join(code,n){n=n||1;
  if(typeof Peer==='undefined'){say('No se pudo cargar PeerJS (¿sin internet?).');return}
@@ -1195,6 +1195,24 @@ const _m=menu;menu=function(){_m();
  if(scr==='room'&&!ms){NET.locked=false;panel.querySelectorAll('p.help').forEach(e=>{if(e.textContent.indexOf('Prototipo')===0)e.remove()});panel.querySelectorAll('.help').forEach(x=>x.remove());panel.querySelectorAll('div[style*="max-width:420px"]').forEach(x=>x.remove());const nav=panel.querySelector('.nav');nav.insertAdjacentHTML('beforebegin','<p class="help" id="net" style="line-height:1.7"></p>');hostOpen();upd();
   const ok=document.getElementById('ok');if(ok){ok.textContent='Elegir personaje';ok.onclick=hostGo}}
  else if(scr==='join'&&!ms){const ok=document.getElementById('ok');if(ok)ok.onclick=()=>{const c=(document.getElementById('cd').value||'').trim().toUpperCase();if(c.length<5){say('Escribe el código de 5 letras.');return}join(c)}}};
+})();
+</script>
+<script>
+/* ===== Ratón para apuntar/disparar en todos los modos + selección de personaje más clara ===== */
+(function(){
+const st=document.createElement('style');st.textContent=`@keyframes idl{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.04)}}
+@keyframes pck{0%,100%{transform:translateY(0) scale(1.1)}50%{transform:translateY(-10px) scale(1.18)}}
+.card{position:relative}.card .em img{animation:idl 2.4s ease-in-out infinite;image-rendering:pixelated}
+.card:nth-child(2n) .em img{animation-delay:-.8s}.card:nth-child(3n) .em img{animation-delay:-1.6s}
+.card:not(.on){opacity:.78}
+.card.on{opacity:1;border-color:#ffd166!important;background:linear-gradient(#4a3414,#1e170e)!important;box-shadow:0 0 0 3px #ffd166,0 0 30px #ffb83acc;transform:scale(1.05);z-index:2}
+.card.on .em img{animation:pck 1s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd166)}
+.card.on::after{content:'✔ ELEGIDO';position:absolute;top:-10px;right:-6px;background:#ffd166;color:#2a1608;font:700 12px Cinzel,serif;padding:3px 9px;border-radius:5px;box-shadow:0 2px 6px #000a}`;
+document.head.appendChild(st);
+KB[0]='<span class="kb">Mover <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · Apunta con el <kbd>ratón</kbd> · Clic izq. dispara · Clic der. poder</span>';
+const _aim=aim;aim=function(p){if(!p.ai){if(p.i===0&&MS.on)return{x:MS.x,y:MS.y,hp:1,r:1};if(p._mx!=null)return{x:p._mx,y:p._my,hp:1,r:1}}return _aim(p)};
+let pl=0,pr=0;const _u3=update;update=function(dt){const c=CTL[0];if(MS.l){KEYS[c.a]=true;pl=1}else if(pl){KEYS[c.a]=false;pl=0}if(MS.r){KEYS[c.p]=true;pr=1}else if(pr){KEYS[c.p]=false;pr=0}_u3(dt)};
+const _m4=menu;menu=function(){_m4();if(ms>0&&state==='menu'){const s=panel.querySelector('.sub');if(s&&CH[sel[ms-1]])s.innerHTML+=' · <b style="color:#ffd166">Elegido: '+CH[sel[ms-1]].n+'</b>'}};
 })();
 </script>
 </body>
