@@ -1065,12 +1065,39 @@ function post(b,eyes,gc){const S=128,mk=()=>{const c=document.createElement('can
  for(const[dx,dy]of[[-2,0],[2,0],[0,-2],[0,2],[-2,-2],[2,2],[-2,2],[2,-2]])x.drawImage(k,dx,dy);x.drawImage(o,0,0);
  eyes.forEach(e=>{x.save();x.shadowColor=gc;x.shadowBlur=12;x.fillStyle=gc;x.fillRect(e[0]*2,e[1]*2,4,3);x.restore()});return c}
 const R=(x,a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h)},PG=(x,p,f)=>{x.fillStyle=f;x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.fill()},C=(x,a,b,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+const E_=(x,a,b,rx,ry,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill()},L=(x,p,f,w)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke()};
 const D={
- v_spider:[x=>{R(x,23,37,6,2,'#7a4aa0');R(x,25,35,4,1,'#9a6ac0');R(x,27,43,3,5,'#4a2462');for(const s of[-1,1]){PG(x,[[32+s*3,29],[32+s*4,35],[32+s*1,31]],'#f0e8d0');R(x,32+s*7,44,2,2,'#d8243c');C(x,32+s*20,17,2,'#6a3a8a')}R(x,28,16,2,2,'#7ad0ff');R(x,34,16,2,2,'#d8243c')},[[29,23],[36,23],[26,26],[38,26]],'#ff3030'],
- v_scorpion:[x=>{[[52,50],[57,38],[52,22],[42,12]].forEach(q=>{C(x,q[0],q[1],3.5,'#d8943c');C(x,q[0]-1,q[1]-1,1.5,'#f0c070')});for(const s of[-1,1])PG(x,[[32+s*24,10],[32+s*22,6],[32+s*19,14]],'#5a2a0c');R(x,20,41,24,1,'#e0a050');R(x,22,47,20,1,'#6a3a10');PG(x,[[28,35],[32,40],[36,35]],'#8a5018')},[[28,30],[35,30]],'#fff07a'],
- v_wolf:[x=>{R(x,35,23,1,7,'#232a38');R(x,36,25,2,1,'#232a38');PG(x,[[17,42],[12,50],[20,47]],'#dcecff');PG(x,[[47,42],[52,50],[44,47]],'#dcecff');PG(x,[[22,36],[18,44],[26,40]],'#c8d8ec');PG(x,[[42,36],[46,44],[38,40]],'#c8d8ec');for(let i=0;i<5;i++)R(x,22+i*5,33+(i%2),3,1,'#b8ccE8');R(x,28,34,8,1,'#10141c')},[[24,28],[37,28]],'#7fe8ff'],
- v_dragon:[x=>{for(let i=0;i<4;i++)R(x,26,38+i*4,12,1,'#7a4030');for(const s of[-1,1]){PG(x,[[32+s*5,28],[32+s*6,32],[32+s*3,30]],'#fff');R(x,32+s*22,12+Math.abs(s),1,16,'#ff7a30')}C(x,32,31,3,'#ff7a20');C(x,32,31,1.5,'#ffe070');R(x,27,12,2,5,'#e8dcc0');R(x,36,12,2,5,'#e8dcc0')},[[27,21],[34,21]],'#ffa020']};
-Object.keys(D).forEach(k=>{const b=PIXEL_SPRITES[k];D[k][0](b.getContext('2d'));PIXEL_SPRITES[k]=post(b,D[k][1],D[k][2])});
+v_spider:[x=>{x.clearRect(0,0,64,64);for(const s of[-1,1])for(let i=0;i<4;i++){const y=20+i*7;L(x,[[32+s*7,y+3],[32+s*(20+i*2),y-14+i*3],[32+s*(26+i*3),y+8+i*4]],'#1a0d22',2.6);L(x,[[32+s*(26+i*3),y+8+i*4],[32+s*(25+i*3),y+13+i*4]],'#cfc8b0',1.6)}
+ E_(x,32,44,14,15,'#1c0e26');E_(x,32,42,10,11,'#d9d2bc');E_(x,32,40,7,7,'#efe9d4');R(x,26,45,12,3,'#efe9d4');R(x,27,38,3,4,'#14081a');R(x,34,38,3,4,'#14081a');PG(x,[[32,42],[30,45],[34,45]],'#14081a');for(let i=0;i<4;i++)R(x,28+i*2,47,1,3,'#14081a');
+ E_(x,32,22,9,8,'#2a1236');[[27,19],[31,18],[35,18],[39,19],[28,23],[36,23],[26,22],[38,22]].forEach(q=>R(x,q[0],q[1],2,2,'#ff2a2a'));
+ PG(x,[[28,28],[30,28],[29,35]],'#e8e0c8');PG(x,[[34,28],[36,28],[35,35]],'#e8e0c8');R(x,29,36,1,3,'#7dff4a');R(x,35,37,1,4,'#7dff4a');
+ for(let i=0;i<5;i++)PG(x,[[24+i*4,15],[26+i*4,8-(i%2)*3],[28+i*4,15]],'#3a2a44');L(x,[[8,0],[14,24]],'rgba(220,220,240,.5)',.8);L(x,[[56,0],[50,26]],'rgba(220,220,240,.5)',.8)},[[27,19],[31,18],[35,18],[39,19]],'#ff2a2a'],
+v_scorpion:[x=>{x.clearRect(0,0,64,64);L(x,[[32,52],[54,52],[60,32],[48,12],[34,10]],'#8a7a50',6);for(const q of[[54,52],[58,38],[54,22],[44,12]]){C(x,q[0],q[1],3.6,'#cbb98a');R(x,q[0]-3,q[1],6,1,'#5a4a30')}
+ PG(x,[[30,4],[40,10],[33,18]],'#7dff4a');R(x,36,18,1,5,'#7dff4a');for(const s of[-1,1]){L(x,[[32+s*10,36],[32+s*24,32],[32+s*27,18]],'#6a5a3a',5);PG(x,[[32+s*27,6],[32+s*31,20],[32+s*24,20]],'#e6dcc0');PG(x,[[32+s*21,8],[32+s*24,20],[32+s*18,18]],'#cfc4a4')}
+ E_(x,32,45,14,10,'#5a4a30');for(let i=0;i<5;i++)L(x,[[19,38+i*3],[45,40+i*3]],'#c9b98a',1.6);E_(x,32,32,9,8,'#c9b98a');E_(x,32,30,7,6,'#d8b84a');
+ R(x,28,28,3,4,'#0a1a0a');R(x,34,28,3,4,'#0a1a0a');R(x,29,29,1,2,'#7dff4a');R(x,35,29,1,2,'#7dff4a');R(x,31,33,2,4,'#8a6a1a');PG(x,[[24,24],[40,24],[32,14]],'#d8b84a');R(x,31,16,2,2,'#c42a38')},[[29,29],[35,29]],'#7dff4a'],
+v_wolf:[x=>{x.clearRect(0,0,64,64);E_(x,32,50,16,11,'#4a566e');for(let i=0;i<5;i++)L(x,[[20+i*6,42],[22+i*6,56]],'#dfe8f4',1.6);R(x,17,53,5,11,'#3a455c');R(x,42,53,5,11,'#3a455c');
+ PG(x,[[16,34],[10,12],[25,26]],'#5a6a84');PG(x,[[48,34],[54,12],[39,26]],'#5a6a84');E_(x,32,30,14,12,'#8a9ab4');PG(x,[[22,34],[42,34],[32,46]],'#e8f0fa');
+ for(let i=0;i<7;i++)PG(x,[[24+i*2.6,38],[25.3+i*2.6,44],[26.6+i*2.6,38]],'#fff');R(x,24,26,6,5,'#0a0e18');R(x,35,26,6,5,'#0a0e18');R(x,26,27,2,3,'#6ae0ff');R(x,37,27,2,3,'#6ae0ff');
+ R(x,31,31,3,3,'#0a0e18');L(x,[[38,22],[42,34]],'#2a1018',1.4);R(x,40,28,1,4,'#a02030');for(let i=0;i<6;i++)PG(x,[[18+i*5.6,40],[20.8+i*5.6,33],[23.6+i*5.6,40]],'#cfe6ff')},[[27,28],[38,28]],'#6ae0ff'],
+v_dragon:[x=>{x.clearRect(0,0,64,64);for(const s of[-1,1]){PG(x,[[32+s*8,30],[32+s*31,4],[32+s*29,16],[32+s*31,22],[32+s*25,28],[32+s*26,38],[32+s*18,34],[32+s*12,44]],'#1c1012');L(x,[[32+s*10,30],[32+s*31,4]],'#d8ccb0',2);L(x,[[32+s*12,34],[32+s*29,22]],'#d8ccb0',1.6);L(x,[[32+s*14,38],[32+s*26,38]],'#d8ccb0',1.4)}
+ E_(x,32,44,12,15,'#241214');for(let i=0;i<6;i++)L(x,[[22,34+i*4],[32,36+i*4],[42,34+i*4]],'#e8dcc0',1.6);E_(x,32,44,5,8,'#ff6a1a');E_(x,32,44,2.5,5,'#ffe070');L(x,[[32,52],[32,62]],'#d8ccb0',3);
+ E_(x,32,21,9,9,'#e8dcc0');R(x,26,28,12,4,'#e8dcc0');for(let i=0;i<5;i++)PG(x,[[27+i*2.5,31],[28+i*2.5,35],[29+i*2.5,31]],'#fff');R(x,26,17,5,5,'#0a0204');R(x,34,17,5,5,'#0a0204');R(x,28,19,2,2,'#ff7a1a');R(x,36,19,2,2,'#ff7a1a');
+ PG(x,[[24,16],[16,2],[20,4],[26,12]],'#cbbf9f');PG(x,[[40,16],[48,2],[44,4],[38,12]],'#cbbf9f');R(x,31,24,2,3,'#14080a')},[[28,19],[36,19]],'#ff7a1a']};
+Object.keys(D).forEach(k=>{const b=PIXEL_SPRITES[k];b.getContext('2d').clearRect(0,0,64,64);D[k][0](b.getContext('2d'));PIXEL_SPRITES[k]=post(b,D[k][1],D[k][2])});
+
+const DN=['#07060c','#241830'],NI=['#1b1430','#6a4a5a'],RY=['#3a2a4a','#c9a45c'];
+CINE.intro=[
+ {biome:1,bg:RY,fl:'#4a3320',art:[{e:'🏰',x:.5,y:.5,s:170},{e:'👨‍🌾',x:.22,y:.66,s:70},{e:'👧',x:.78,y:.66,s:70}],who:'Narrador',text:'Hace cien años, Aldoria fue un reino de luz. Sus campos daban trigo, sus aldeas cantaban y el rey gobernaba con justicia.'},
+ {biome:1,bg:RY,fl:'#4a3320',art:[{e:'🤴',x:.36,y:.58,s:130},{e:'🧙‍♂️',x:.66,y:.58,s:130}],who:'Narrador',text:'A su lado servía un sabio consejero, maestro de la magia antigua. Todos confiaban en él… y ese fue el error.'},
+ {bg:DN,fl:'#120c0c',flash:'#b05cff',art:[{e:'🧙‍♂️',x:.5,y:.58,s:150,a:'zoom'},{e:'📖',x:.5,y:.3,s:60}],who:'Narrador',text:'Cegado por la ambición, el sabio abrió un libro prohibido en lo más profundo de la biblioteca. Quería vivir para siempre.'},
+ {bg:NI,fl:'#1a1418',shake:1,art:[{e:'🏰',x:.5,y:.52,s:170},{e:'🌙',x:.82,y:.2,s:70}],who:'Narrador',text:'Aquella noche la luna se tiñó de sangre. El sabio murió y volvió a levantarse. Ya no era un hombre: era el Brujo Oscuro.'},
+ {bg:DN,fl:'#15101c',flash:'#b05cff',shake:1,art:[{e:'🧙‍♂️',x:.5,y:.56,s:170,a:'zoom'},{e:'⚡',x:.22,y:.3,s:50},{e:'⚡',x:.8,y:.34,s:50}],who:'Brujo Oscuro',text:'¡Aldoria será mía! Mi oscuridad llegará a cada árbol, a cada duna, a cada copo de nieve.'},
+ {biome:3,bg:DN,fl:'#120c0c',art:[{pixel:'v_spider',x:.14,y:.66,s:120},{pixel:'v_scorpion',x:.38,y:.66,s:120},{pixel:'v_wolf',x:.62,y:.66,s:120},{pixel:'v_dragon',x:.86,y:.66,s:130}],who:'Narrador',text:'Con su magia corrompió a las criaturas más temibles y las coronó señores de cada tierra: la Araña Reina, el Rey Escorpión, el Lobo Alfa y el Dragón de Ceniza.'},
+ {biome:3,bg:['#3a0a05','#ff7a2a'],fl:'#2a0a05',fire:1,art:[{e:'🔒',x:.3,y:.56,s:60},{e:'👨‍🌾',x:.44,y:.6,s:70},{e:'👩‍🌾',x:.58,y:.6,s:70},{e:'🧓',x:.72,y:.6,s:70}],who:'Narrador',text:'Los pueblos ardieron. Quienes no lograron huir fueron encerrados en las mazmorras del castillo, prisioneros del brujo.'},
+ {biome:1,bg:RY,fl:'#4a3320',art:[{e:'🤴',x:.5,y:.58,s:140},{e:'👑',x:.5,y:.24,s:56}],who:'El Rey',text:'Solo yo escapé con vida. Mis soldados han caído, pero aún queda una esperanza: vosotros, héroes de Aldoria.'},
+ {biome:1,bg:RY,fl:'#4a3320',art:[{e:'🤴',x:.7,y:.58,s:110},{heroes:1,x:.3,y:.72,s:110}],who:'El Rey',text:'Cruzad el bosque, el desierto, la ventisca y el volcán. Derrotad a los cuatro señores, liberad a los prisioneros y acabad con el brujo.'},
+ {bg:NI,fl:'#1a1418',art:[{heroes:1,x:.5,y:.74,s:120}],who:'Narrador',text:'Así comienza vuestra leyenda. La noche es larga, pero la luz de Aldoria aún no se ha apagado.'}];
 /* cinemática */
 drawPixelLandscape=function(){};
 function castle(cx,by,s,T){const u=s/10;g.save();g.translate(cx,by);g.fillStyle='#2a1634';g.fillRect(-5*u,-6*u,10*u,6*u);[[-6,-10],[-2.5,-13],[2.5,-11],[6,-9]].forEach(([a,h])=>{g.fillRect((a-1.3)*u,h*u,2.6*u,-h*u);g.beginPath();g.moveTo((a-1.9)*u,h*u);g.lineTo(a*u,(h-3.5)*u);g.lineTo((a+1.9)*u,h*u);g.fill()});for(let i=0;i<7;i++){g.fillStyle=Math.sin(T/200+i*2)>-.6?'#ff4a2a':'#8a2418';g.fillRect((-5+i*1.5)*u,(-4-(i%3)*3)*u,.5*u,.9*u)}g.restore()}
@@ -1117,7 +1144,7 @@ const _pn=performance.now.bind(performance);let clk=0;performance.now=()=>_pn()+
 const KS='abcdefghjkmnpqrstuvwxyz'.length;
 function say(t){const e=document.getElementById('er')||document.getElementById('net');if(e)e.innerHTML=t}
 function upd(){const e=document.getElementById('net');if(!e)return;const n=NET.conns.length,st=NET.err?'<b style="color:#ff8a8a">⚠ '+NET.err+'</b>':NET.open?'<b style="color:#9be564">✅ Sala abierta: tus amigos ya pueden unirse</b>':'⏳ Abriendo la sala…';
- e.innerHTML=st+'<br>Código: <b style="letter-spacing:4px;color:#ffd166">'+S.code+'</b> · Conectados: <b>'+(1+n)+'</b><br>'+Array.from({length:Math.max(S.size,1+n)},(_,k)=>'<span style="color:'+PC[k]+'">● J'+(k+1)+' — '+(k===0?'Tú (anfitrión)':k<=n?'Amigo conectado ✅':'Aliado IA (si no entra nadie)')+'</span>').join('<br>')+'<br>Tus amigos abren el juego, pulsan <i>Online → Unirse</i> y escriben el código.'}
+ e.innerHTML=st+'<br>Código: <b style="letter-spacing:4px;color:#ffd166">'+S.code+'</b> · Conectados: <b>'+(1+n)+'</b><br>'+Array.from({length:Math.max(S.size,1+n)},(_,k)=>'<span style="color:'+PC[k]+'">● J'+(k+1)+' — '+(k===0?'Tú (anfitrión)':k<=n?'Amigo conectado ✅'+(NET.conns[k-1]&&NET.conns[k-1]._pick!=null?' · '+CH[NET.conns[k-1]._pick].n:''):'Aliado IA (si no entra nadie)')+'</span>').join('<br>')+'<br>Tus amigos abren el juego, pulsan <i>Online → Unirse</i> y escriben el código.'}
 function send(c,o){try{if(c&&c.open)c.send(JSON.stringify(o))}catch(e){}}
 function hostOpen(){
  if(NET.peer&&NET.code===S.code)return;NET.err=null;NET.open=false;
@@ -1127,17 +1154,13 @@ function hostOpen(){
  const pr=NET.peer=new Peer('aldoria-'+S.code);
  pr.on('open',()=>{NET.open=true;NET.err=null;upd()});pr.on('disconnected',()=>{NET.open=false;NET.err='Se perdió la conexión con el servidor de salas. Reintentando…';upd();try{pr.reconnect()}catch(e){}});
  pr.on('error',e=>{if(e.type==='unavailable-id'){S.code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');NET.peer=null;menu()}else{NET.err='Error de conexión ('+e.type+'). Prueba a recargar la página.';upd()}});
- pr.on('connection',c=>{c.on('open',()=>{if(state!=='menu'||NET.started||NET.conns.length>=7){send(c,{t:'full'});setTimeout(()=>c.close(),300);return}
+ pr.on('connection',c=>{c.on('open',()=>{if(state!=='menu'||NET.started||NET.locked||NET.conns.length>=7){send(c,{t:'full'});setTimeout(()=>c.close(),300);return}
   NET.conns.push(c);menu();NET.conns.forEach(q=>send(q,{t:'lobby',n:1+NET.conns.length}));
-  c.on('data',d=>{if(!NET.started)return;let m;try{m=JSON.parse(d)}catch(e){return}const i=NET.conns.indexOf(c)+1,K=CTL[i];if(m.t==='k'&&K&&P[i]&&!P[i].ai){KEYS[K.u]=!!m.u;KEYS[K.d]=!!m.d;KEYS[K.l]=!!m.l;KEYS[K.r]=!!m.r;KEYS[K.a]=!!m.a;KEYS[K.p]=!!m.p}});
+  c.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}const i=NET.conns.indexOf(c)+1,K=CTL[i];if(m.t==='pick'){c._pick=m.c|0;upd();return}if(!NET.started)return;if(m.t==='k'&&K&&P[i]&&!P[i].ai){KEYS[K.u]=!!m.u;KEYS[K.d]=!!m.d;KEYS[K.l]=!!m.l;KEYS[K.r]=!!m.r;KEYS[K.a]=!!m.a;KEYS[K.p]=!!m.p}});
   c.on('close',()=>{if(!NET.started){NET.conns=NET.conns.filter(q=>q!==c);menu();NET.conns.forEach(q=>send(q,{t:'lobby',n:1+NET.conns.length}))}else{const i=NET.conns.indexOf(c)+1;if(P[i])P[i].ai=true}})})});
 }
-function hostGo(){
- const h=1+NET.conns.length;S.mode='online';S.humans=h;S.total=Math.max(S.size,h);players=S.total;
- const used=new Set([sel[0]]);for(let i=1;i<h;i++){let c;do c=Math.random()*CH.length|0;while(used.has(c));used.add(c);sel[i]=c;CTL[i]=AIK(i)}
- NET.started=true;start();
- setInterval(()=>{if(!NET.started||(state!=='play'&&state!=='cine'&&state!=='over'))return;const s=snap();NET.conns.forEach(c=>send(c,s))},50);
-}
+function hostGo(){NET.locked=true;NET.conns.forEach(c=>send(c,{t:'wait'}));const h=1+NET.conns.length;S.mode='online';S.humans=h;S.total=Math.max(S.size,h);players=1;ms=1;menu()}
+const _st=start;start=function(){if(S.mode==='online'&&NET.role==='host'&&!NET.started){const used=new Set([sel[0]]);for(let i=1;i<S.humans;i++){let c=NET.conns[i-1]._pick;if(c==null||used.has(c)){do c=Math.random()*CH.length|0;while(used.has(c))}used.add(c);sel[i]=c;CTL[i]=AIK(i)}NET.started=true;setInterval(()=>{if(state!=='play'&&state!=='cine'&&state!=='over')return;const s=snap();NET.conns.forEach(c=>send(c,s))},50)}_st()};
 const rep=function(k,v){if(k==='c'||k==='tgt'||k==='img')return;if(k==='d'&&this&&this.t&&T[this.t]===v)return;return typeof v==='number'?Math.round(v*10)/10:v};
 function snap(){return{t:'s',n:now(),st:state,sel,lv,queue,boss,bn:banner,curse,shk,reach,P,E,B,PK,R,FX:FX.slice(-40),
  S:{i:S.i,cit:S.cit,cit0:S.cit0,fire:S.fire,front:S.front,msg:S.msg,tf:S.tf,fa:S.fa,vs:S.vs,wizard:S.wizard,total:S.total,humans:S.humans,mode:'online'},
@@ -1156,19 +1179,22 @@ function apply(m){
  else if(m.st==='over'){if(state!=='over'){state='over';ov.classList.remove('off');panel.innerHTML='<h1>Fin de la partida</h1><p class="sub">El anfitrión terminó o perdisteis la partida.</p><button class="go" id="go">Volver al menú</button>';document.getElementById('go').onclick=()=>location.reload()}}
  else{if(state==='cine')CN=null;state='play'}}
 window.__apply=m=>apply(typeof m==='string'?JSON.parse(m):m);
+function chooser(code){panel.innerHTML='<h1>Aldoria: Reino de Sombras</h1><p class="sub">Sala <b style="letter-spacing:4px;color:#ffd166">'+code+'</b> · Elige tu personaje</p><div id="cg" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px;margin:0 auto"></div><p class="help" id="er" style="margin-top:10px"></p>';
+ const gd=document.getElementById('cg');CH.forEach((c,i)=>{const b=document.createElement('button');b.style.cssText='width:96px;padding:6px;background:#1a140e;border:2px solid #5a4632;color:#f2dfb2;cursor:pointer;font:700 12px Cinzel,serif';b.innerHTML='<div style="height:64px;display:flex;align-items:flex-end;justify-content:center">'+AV[i].replace('<img','<img style="max-height:64px;max-width:64px;image-rendering:pixelated"')+'</div>'+c.n;b.onclick=()=>{[...gd.children].forEach((x,k)=>x.style.borderColor=k===i?'#ffd166':'#5a4632');send(NET.conn,{t:'pick',c:i});say('✅ Has elegido <b>'+c.n+'</b>. Esperando al anfitrión…')};gd.appendChild(b)});
+ say('Conectado ✅. Elige tu personaje (si no eliges, te tocará uno al azar).')}
 function join(code,n){n=n||1;
  if(typeof Peer==='undefined'){say('No se pudo cargar PeerJS (¿sin internet?).');return}
  say('Conectando…');const pr=NET.peer=new Peer();NET.role='guest';if(n===1)setTimeout(()=>{if(!ready&&!(NET.conn&&NET.conn.open)&&!NET.peer.destroyed)say('No se pudo conectar. Revisa el código, que el anfitrión siga en la pantalla de la sala, y prueba sin VPN o con otra red (wifi o datos).')},40000);
  pr.on('error',e=>{if(['server-error','network','socket-error','socket-closed'].includes(e.type)){if(n<5){say('El servidor está ocupado, reintentando ('+n+'/5)…');try{pr.destroy()}catch(x){}setTimeout(()=>join(code,n+1),2500)}else say('No se pudo llegar al servidor de PeerJS. Tu red puede estar bloqueándolo (datos móviles, wifi de colegio o trabajo, VPN o antivirus). Prueba con otra conexión.')}else say(e.type==='peer-unavailable'?'No existe ninguna sala con ese código.':'Error de conexión: '+e.type)});
  pr.on('open',()=>{const c=NET.conn=pr.connect('aldoria-'+code);
-  c.on('open',()=>say('✅ Conectado a la sala <b>'+code+'</b>. Esperando a que el anfitrión empiece…'));
-  c.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(m.t==='lobby')say('✅ Conectado. Jugadores en la sala: <b>'+m.n+'</b>. Esperando al anfitrión…');else if(m.t==='full')say('La sala está llena o la partida ya empezó.');else if(m.t==='s')apply(m)});
+  c.on('open',()=>chooser(code));
+  c.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(m.t==='lobby')NET.cnt=m.n;else if(m.t==='wait')say('🎮 El anfitrión está eligiendo su personaje… ¡la partida va a empezar!');else if(m.t==='full')say('La sala está llena o la partida ya empezó.');else if(m.t==='s')apply(m)});
   c.on('close',()=>{if(ready){alert('El anfitrión se desconectó.');location.reload()}else say('Se cerró la conexión.')})})}
 /* ---- pantallas ---- */
 const _m=menu;menu=function(){_m();
- if(scr==='room'){panel.querySelectorAll('p.help').forEach(e=>{if(e.textContent.indexOf('Prototipo')===0)e.remove()});panel.querySelectorAll('.help').forEach(x=>x.remove());panel.querySelectorAll('div[style*="max-width:420px"]').forEach(x=>x.remove());const nav=panel.querySelector('.nav');nav.insertAdjacentHTML('beforebegin','<p class="help" id="net" style="line-height:1.7"></p>');hostOpen();upd();
-  const ok=document.getElementById('ok');if(ok){ok.textContent='Empezar partida';ok.onclick=hostGo}}
- else if(scr==='join'){const ok=document.getElementById('ok');if(ok)ok.onclick=()=>{const c=(document.getElementById('cd').value||'').trim().toUpperCase();if(c.length<5){say('Escribe el código de 5 letras.');return}join(c)}}};
+ if(scr==='room'&&!ms){NET.locked=false;panel.querySelectorAll('p.help').forEach(e=>{if(e.textContent.indexOf('Prototipo')===0)e.remove()});panel.querySelectorAll('.help').forEach(x=>x.remove());panel.querySelectorAll('div[style*="max-width:420px"]').forEach(x=>x.remove());const nav=panel.querySelector('.nav');nav.insertAdjacentHTML('beforebegin','<p class="help" id="net" style="line-height:1.7"></p>');hostOpen();upd();
+  const ok=document.getElementById('ok');if(ok){ok.textContent='Elegir personaje';ok.onclick=hostGo}}
+ else if(scr==='join'&&!ms){const ok=document.getElementById('ok');if(ok)ok.onclick=()=>{const c=(document.getElementById('cd').value||'').trim().toUpperCase();if(c.length<5){say('Escribe el código de 5 letras.');return}join(c)}}};
 })();
 </script>
 </body>
