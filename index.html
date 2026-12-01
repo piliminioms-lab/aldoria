@@ -1156,10 +1156,10 @@ function apply(m){
  else if(m.st==='over'){if(state!=='over'){state='over';ov.classList.remove('off');panel.innerHTML='<h1>Fin de la partida</h1><p class="sub">El anfitrión terminó o perdisteis la partida.</p><button class="go" id="go">Volver al menú</button>';document.getElementById('go').onclick=()=>location.reload()}}
  else{if(state==='cine')CN=null;state='play'}}
 window.__apply=m=>apply(typeof m==='string'?JSON.parse(m):m);
-function join(code){
+function join(code,n){n=n||1;
  if(typeof Peer==='undefined'){say('No se pudo cargar PeerJS (¿sin internet?).');return}
- say('Conectando…');const pr=NET.peer=new Peer();NET.role='guest';setTimeout(()=>{if(!ready&&!(NET.conn&&NET.conn.open))say('No se pudo conectar. Revisa el código, que el anfitrión siga en la pantalla de la sala, y prueba sin VPN o con otra red (wifi o datos).')},15000);
- pr.on('error',e=>say(e.type==='peer-unavailable'?'No existe ninguna sala con ese código.':'Error de conexión: '+e.type));
+ say('Conectando…');const pr=NET.peer=new Peer();NET.role='guest';if(n===1)setTimeout(()=>{if(!ready&&!(NET.conn&&NET.conn.open)&&!NET.peer.destroyed)say('No se pudo conectar. Revisa el código, que el anfitrión siga en la pantalla de la sala, y prueba sin VPN o con otra red (wifi o datos).')},40000);
+ pr.on('error',e=>{if(['server-error','network','socket-error','socket-closed'].includes(e.type)){if(n<5){say('El servidor está ocupado, reintentando ('+n+'/5)…');try{pr.destroy()}catch(x){}setTimeout(()=>join(code,n+1),2500)}else say('No se pudo llegar al servidor de PeerJS. Tu red puede estar bloqueándolo (datos móviles, wifi de colegio o trabajo, VPN o antivirus). Prueba con otra conexión.')}else say(e.type==='peer-unavailable'?'No existe ninguna sala con ese código.':'Error de conexión: '+e.type)});
  pr.on('open',()=>{const c=NET.conn=pr.connect('aldoria-'+code);
   c.on('open',()=>say('✅ Conectado a la sala <b>'+code+'</b>. Esperando a que el anfitrión empiece…'));
   c.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(m.t==='lobby')say('✅ Conectado. Jugadores en la sala: <b>'+m.n+'</b>. Esperando al anfitrión…');else if(m.t==='full')say('La sala está llena o la partida ya empezó.');else if(m.t==='s')apply(m)});
