@@ -8,6 +8,11 @@
     wizard: { name: 'Espiral oscura', style: 'wiz', count: 12, speed: 3, damage: 15, interval: 1900, spread: Math.PI * 2 }
   };
   function validPick(value, count) { return Number.isInteger(value) && value >= 0 && value < count; }
+  function randomOtherPick(count, chosen, random = Math.random) {
+    if (!Number.isInteger(count) || count < 2 || !validPick(chosen, count)) throw new RangeError('Se necesitan dos personajes y una elección válida');
+    const candidate = Math.floor(random() * (count - 1));
+    return candidate >= chosen ? candidate + 1 : candidate;
+  }
   function bossKind(enemy) {
     if (enemy.wiz) return 'wizard';
     const symbol = enemy.d.em || enemy.d.e || '';
@@ -21,5 +26,5 @@
       return { vx: Math.cos(angle + offset) * speed, vy: Math.sin(angle + offset) * speed, damage: profile.damage, style: profile.style };
     });
   }
-  globalThis.AldoriaRules = { profiles, validPick, bossKind, volley };
+  globalThis.AldoriaRules = { profiles, validPick, randomOtherPick, bossKind, volley };
 })();
