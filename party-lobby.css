@@ -1,0 +1,6 @@
+#party-lobby { margin: 20px auto 8px; border: 1px solid #a78245; border-radius: 12px; background: #110e18e8; padding: 14px; max-width: 800px; }
+#party-lobby h2 { font: 700 17px Cinzel, Georgia, serif; color: #e8cc8a; margin: 0 0 12px; }
+.party-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 8px; }
+.party-member { display: flex; align-items: center; gap: 10px; min-height: 64px; border-radius: 6px; background: #29202d; padding: 8px; color: #f2dfb2; font: 600 15px Georgia,serif; text-align: left; }
+.party-portrait { width: 44px; height: 58px; flex-shrink: 0; display: grid; place-items: center; }
+.party-portrait img { max-width: 44px; max-height: 58px; object-fit: contain; }

@@ -1,0 +1,18 @@
+/* Preserve the supplied fantasy design, with readable small-screen menus. */
+:root { --stage-backdrop: oklch(.12 .015 160); --stage-focus: oklch(.89 .09 85); }
+html, body { background: var(--stage-backdrop); letter-spacing: 0; }
+#ov .panel { width: min(94%, 1120px) !important; max-width: 1120px !important; }
+.cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.kb { display: block; margin: 8px 0; }
+.card { min-width: 0; }
+@media (min-width: 641px) and (max-width: 900px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+ #ov { position: fixed !important; inset: 0 !important; z-index: 30; padding: 16px 8px; }
+ .panel { width: 100% !important; margin: auto !important; max-height: calc(100dvh - 32px); overflow: auto; }
+ h1 { font-size: 26px !important; }
+ .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .card { min-height: 155px; }
+ .card b { font-size: 14px !important; overflow-wrap: anywhere; }
+ .nav { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

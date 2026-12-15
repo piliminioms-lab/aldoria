@@ -1,0 +1,269 @@
+/* Pausa gótica: la ilustración de la luna roja con controles reales encima. */
+#pause-trigger {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  z-index: 55;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #c99945;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #29202a, #08070b 72%);
+  color: #f0d18a;
+  box-shadow: inset 0 0 0 3px #080608, inset 0 0 0 5px #79501f, 0 4px 18px #000b;
+  font: 700 20px/1 Cinzel, Georgia, serif;
+  cursor: pointer;
+}
+#pause-trigger:hover, #pause-trigger:focus-visible {
+  color: #fff0bd;
+  border-color: #f4d687;
+  outline: 2px solid #f0d18a66;
+  outline-offset: 3px;
+}
+#pause-trigger[hidden], #pause-menu[hidden], #pause-panel[hidden] { display: none; }
+#pause-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  isolation: isolate;
+  color: #f0e2c2;
+  background: #07040a;
+}
+#pause-menu::before {
+  content: "";
+  position: fixed;
+  inset: -24px;
+  z-index: -2;
+  background: #07040a url("./assets/menu-gotico-luna-roja.webp") center/cover no-repeat;
+  filter: blur(18px) brightness(.36) saturate(1.1);
+}
+#pause-menu::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 30%, #05030899 100%);
+}
+.pause-stage {
+  position: relative;
+  width: min(100vw, 177.683vh);
+  max-height: 100vh;
+  aspect-ratio: 1672 / 941;
+  container-type: inline-size;
+  background: url("./assets/menu-gotico-luna-roja.webp") center/contain no-repeat;
+  box-shadow: 0 0 80px #000;
+}
+@supports (height: 100dvh) {
+  .pause-stage { width: min(100vw, 177.683dvh); max-height: 100dvh; }
+}
+.pause-actions { position: absolute; inset: 0; }
+.pause-orb {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5%;
+  width: 12%;
+  aspect-ratio: 1;
+  padding: 3.2%;
+  transform: translate(-50%, -50%);
+  border: max(2px, .28cqw) solid #bd832d;
+  border-radius: 50%;
+  outline: max(1px, .12cqw) solid #f3cf72;
+  outline-offset: max(-5px, -.36cqw);
+  color: #f2d58c;
+  background:
+    radial-gradient(circle at 42% 30%, #282027 0, #100e13 40%, #050509 75%),
+    #08070a;
+  box-shadow:
+    inset 0 0 0 max(3px, .36cqw) #080607,
+    inset 0 0 0 max(5px, .62cqw) #6e4517,
+    inset 0 0 1.8cqw #000,
+    0 0 0 max(1px, .12cqw) #3d250d,
+    0 .5cqw 1.2cqw #000c,
+    0 0 1.2cqw #e0a33a22;
+  text-align: center;
+  text-shadow: 0 2px 3px #000, 0 0 8px #000;
+  cursor: pointer;
+  transition: filter .16s, transform .16s, box-shadow .16s;
+}
+.pause-orb::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: 1px solid #f8dc8340;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pause-orb:hover, .pause-orb:focus-visible {
+  filter: brightness(1.22);
+  transform: translate(-50%, -50%) scale(1.055);
+  box-shadow: inset 0 0 0 4px #080607, inset 0 0 0 7px #a36b22, inset 0 0 24px #000, 0 6px 22px #000, 0 0 24px #e9b94d55;
+}
+.pause-orb:focus-visible { outline: 3px solid #fff0b0; outline-offset: 3px; }
+.pause-orb svg {
+  width: 34%;
+  height: 34%;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px #000);
+}
+.pause-orb-label {
+  display: block;
+  max-width: 100%;
+  color: #f5e5b8;
+  font: 700 1.55cqw/1.02 Cinzel, Georgia, serif;
+  letter-spacing: -.02em;
+}
+.pause-orb.wide .pause-orb-label { font-size: 1.35cqw; }
+.pause-status {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5%;
+  z-index: 6;
+  width: max-content;
+  max-width: 76%;
+  margin: 0;
+  padding: .65em 1.2em;
+  transform: translateX(-50%);
+  border: 1px solid #b88a45aa;
+  color: #f4dfaa;
+  background: #08060be8;
+  box-shadow: 0 5px 22px #000a;
+  font: 600 14px/1.35 Cinzel, Georgia, serif;
+  text-align: center;
+}
+.pause-status:empty { display: none; }
+.pause-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #d2bd93;
+  font: 600 11px/1.4 Cinzel, Georgia, serif;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px #000, 0 0 8px #000;
+  white-space: nowrap;
+}
+.pause-hint kbd { margin-right: 5px; }
+.pause-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 8;
+  width: min(480px, 82%);
+  max-height: 84%;
+  overflow: auto;
+  padding: 28px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #c2954d;
+  outline: 1px solid #f0cf7c55;
+  outline-offset: 5px;
+  color: #ead9b5;
+  background: linear-gradient(145deg, #251a28fa, #0b0910fd 65%);
+  box-shadow: inset 0 0 0 5px #09070b, inset 0 0 0 6px #725027, 0 20px 70px #000;
+  text-align: center;
+}
+.pause-panel h3 {
+  margin: 0 34px 20px;
+  color: #f0d18a;
+  font: 700 28px/1.15 Cinzel, Georgia, serif;
+  letter-spacing: 2px;
+  text-shadow: 0 3px 8px #000;
+}
+#pause-panel-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #8d6a3c;
+  border-radius: 50%;
+  color: #f0d18a;
+  background: #100c12;
+  font: 24px/1 Georgia, serif;
+  cursor: pointer;
+}
+#pause-panel-close:hover, #pause-panel-close:focus-visible { border-color: #f0d18a; outline: 2px solid #f0d18a55; }
+.pause-controls-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 18px;
+  margin: 0;
+  text-align: left;
+  font: 16px/1.35 "Cormorant Garamond", Georgia, serif;
+}
+.pause-controls-list dt { color: #f0d18a; font-family: Cinzel, Georgia, serif; white-space: nowrap; }
+.pause-controls-list dd { margin: 0; }
+.pause-settings { display: grid; gap: 12px; }
+.pause-setting {
+  min-height: 58px;
+  padding: 12px 16px;
+  border: 1px solid #76562f;
+  color: #f0d18a;
+  background: #151017;
+  font: 600 15px/1.35 Cinzel, Georgia, serif;
+  cursor: pointer;
+}
+.pause-setting:hover, .pause-setting:focus-visible { border-color: #e0bd72; outline: 2px solid #e0bd7244; }
+.pause-note { margin: 16px 0 0; color: #c7b795; font: 15px/1.4 "Cormorant Garamond", Georgia, serif; }
+body.pause-open #tc { visibility: hidden; }
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  #pause-menu { display: block; padding: 0; }
+  #pause-menu::before { filter: blur(10px) brightness(.27) saturate(1.15); }
+  .pause-stage {
+    display: grid;
+    align-content: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-height: none;
+    padding: 64px 16px 30px;
+    aspect-ratio: auto;
+    background: radial-gradient(ellipse at center, #30172a55, #06040988 75%);
+    box-shadow: none;
+  }
+  .pause-actions {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 100px));
+    justify-content: center;
+    gap: 18px 12px;
+  }
+  .pause-orb {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    padding: 10px;
+    transform: none;
+    border-width: 2px;
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 3px #080607, inset 0 0 0 5px #6e4517, inset 0 0 18px #000, 0 5px 16px #000b;
+  }
+  .pause-orb:hover, .pause-orb:focus-visible { transform: scale(1.045); }
+  .pause-orb svg { width: 32px; height: 32px; }
+  .pause-orb-label, .pause-orb.wide .pause-orb-label { font-size: 12px; line-height: 1.05; }
+  .pause-status { position: relative; left: auto; bottom: auto; margin: 24px auto 0; transform: none; font-size: 12px; }
+  .pause-hint { position: relative; left: auto; bottom: auto; margin: 20px auto 0; transform: none; text-align: center; }
+  .pause-panel { position: fixed; width: calc(100% - 44px); max-height: calc(100dvh - 60px); padding: 25px 22px; }
+  .pause-panel h3 { font-size: 24px; }
+}
+@media (max-width: 350px) {
+  .pause-actions { grid-template-columns: repeat(2, minmax(0, 100px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause-orb { transition: none; }
+}
