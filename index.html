@@ -696,11 +696,16 @@ function makePixelSprite(kind){
 const STORY_ART={king:'./assets/illustration-32f617ffd059.webp',darkknight:'./assets/illustration-fde00cd3bf39.webp',wizard:'./assets/illustration-0fd506e57a0c.webp'};
 for(const name of Object.keys(STORY_ART)){const art=new Image();art.onload=()=>{PIXEL_SPRITES[name]=art};art.src=STORY_ART[name];PIXEL_SPRITES[name]=art;}
 // Aldeanos de referencia: sprites pixel-art transparentes, elegidos según el mundo.
-const STORY_VILLAGER_SOURCES={farmer:'./assets/villager-farmer.png',woman:'./assets/villager-woman.png',elder:'./assets/villager-elder.png',guard:'./assets/villager-guard.png'};
-const STORY_VILLAGERS={};
-for(const name of Object.keys(STORY_VILLAGER_SOURCES)){const art=new Image();art.onload=()=>{STORY_VILLAGERS[name]=art};art.src=STORY_VILLAGER_SOURCES[name];STORY_VILLAGERS[name]=art;}
-const WORLD_VILLAGER_POOLS=[['farmer','elder','woman'],['woman','farmer','guard'],['elder','woman','farmer'],['guard','farmer','elder'],['farmer','woman','elder','guard']];
-function drawStoryVillager(kind,x,y,height,t){const im=STORY_VILLAGERS[kind]||STORY_VILLAGERS.farmer;if(!im||!im.complete||!im.naturalWidth){drawPixelActor('villager',x,y,height,t);return}const ratio=im.naturalWidth/im.naturalHeight,w=height*ratio,bob=Math.round(Math.sin(t/180+x)*2);g.save();g.imageSmoothingEnabled=false;g.translate(x,y+bob);g.fillStyle='#090907';g.fillRect(-w*.25,1,w*.5,Math.max(3,height*.05));g.drawImage(im,-w/2,-height,w,height);g.restore()}
+const STORY_VILLAGER_SHEET=new Image();STORY_VILLAGER_SHEET.src='./assets/medieval-villagers-sheet.png';
+// Celdas [columna,fila] del atlas: cada mundo recibe aldeanos con una identidad temática distinta.
+const WORLD_VILLAGER_POOLS=[
+ [[0,0],[1,0],[2,0],[3,0],[4,0]],                  // bosque: campesinos, familias y ancianos
+ [[5,0],[6,0],[7,0],[4,2],[5,2]],                  // desierto: granjeros y comerciantes
+ [[0,1],[1,1],[2,1],[3,1],[0,2]],                  // nieve: monjes, monjas y sabios
+ [[1,2],[2,2],[3,2],[4,1],[5,1]],                  // volcán: exploradores, artesanos y aventureros
+ [[6,1],[7,1],[6,2],[7,2],[3,2],[5,2]]            // castillo/mazmorra: magos, guardias y caballeros
+];
+function drawStoryVillager(kind,x,y,height,t){const im=STORY_VILLAGER_SHEET;if(!im||!im.complete||!im.naturalWidth||!Array.isArray(kind)){drawPixelActor('villager',x,y,height,t);return}const col=kind[0],row=kind[1],sw=im.naturalWidth/8,sh=im.naturalHeight/3,scale=height/sh,w=sw*scale,bob=Math.round(Math.sin(t/180+x)*2);g.save();g.imageSmoothingEnabled=false;g.translate(x,y+bob);g.fillStyle='#090907';g.fillRect(-w*.25,1,w*.5,Math.max(3,height*.05));g.drawImage(im,col*sw,row*sh,sw,sh,-w/2,-height,w,height);g.restore()}
 
 
 function drawPixelActor(kind,x,y,height,t,flip){const im=PIXEL_SPRITES[kind]||PIXEL_SPRITES.hero;if(!im||!im.width||!im.height)return;const h=height,w=h*im.width/im.height,bob=t?Math.round(Math.sin(t/180+x)*2):0;g.save();g.imageSmoothingEnabled=false;g.translate(x,y+bob);if(flip)g.scale(-1,1);g.fillStyle='#090907';g.fillRect(-w*.34,1,w*.68,Math.max(3,h*.07));g.drawImage(im,-w/2,-h,w,h);g.restore()}
@@ -898,7 +903,7 @@ function win(m){FX.push({x:W/2,y:H/2,tx:m,c:'#ffd166',t:0,l:80});next()}
 function storyWorld(t){
  if(S.keyPos&&!S.key&&S.cur.keyStage){g.save();g.shadowColor='#ffd166';g.shadowBlur=18;em('🗝️',S.keyPos.x,S.keyPos.y+Math.sin(t/180)*4,30);g.restore()}
  if(S.cur.door&&S.doorPos){g.save();g.shadowColor=S.key?'#7dffb0':'#ff4b5d';g.shadowBlur=18;em(S.key?'🚪':'🔒',S.doorPos.x,S.doorPos.y,52);g.fillStyle=S.key?'#bfffd8':'#ffb1a8';g.font='700 13px Georgia,serif';g.textAlign='center';g.fillText(S.key?'PUERTA · VE A LA SALIDA':'PUERTA SELLADA',S.doorPos.x,S.doorPos.y+42);g.restore()}
- S.cit.forEach(z=>{g.save();const vh=70;g.shadowColor=z.ok?'#7dffb0':'#ffd166';g.shadowBlur=z.ok?20:16;if(!z.ok){g.strokeStyle='#9b9ba6';g.lineWidth=3;g.strokeRect(z.x-27,z.y-34,54,68);for(let k=-18;k<=18;k+=9){g.beginPath();g.moveTo(z.x+k,z.y-34);g.lineTo(z.x+k,z.y+34);g.stroke()}g.fillStyle='#ffe7a3';g.font='700 12px Georgia,serif';g.textAlign='center';g.fillText('ACÉRCATE',z.x,z.y+48)}else{g.globalAlpha=.75;g.fillStyle='rgba(125,255,176,.22)';g.beginPath();g.arc(z.x,z.y+8,34+Math.sin(t/150+z.x)*3,0,7);g.fill();g.globalAlpha=1;g.fillStyle='#bfffd8';g.font='700 12px Georgia,serif';g.textAlign='center';g.fillText('¡LIBRE!',z.x,z.y+48)}drawStoryVillager(z.kind||'farmer',z.x,z.y+Math.sin(t/260+z.x)*(z.ok?4:1),vh,t);g.restore()});
+ S.cit.forEach(z=>{g.save();const vh=70;g.shadowColor=z.ok?'#7dffb0':'#ffd166';g.shadowBlur=z.ok?20:16;if(!z.ok){g.strokeStyle='#9b9ba6';g.lineWidth=3;g.strokeRect(z.x-27,z.y-34,54,68);for(let k=-18;k<=18;k+=9){g.beginPath();g.moveTo(z.x+k,z.y-34);g.lineTo(z.x+k,z.y+34);g.stroke()}g.fillStyle='#ffe7a3';g.font='700 12px Georgia,serif';g.textAlign='center';g.fillText('ACÉRCATE',z.x,z.y+48)}else{g.globalAlpha=.75;g.fillStyle='rgba(125,255,176,.22)';g.beginPath();g.arc(z.x,z.y+8,34+Math.sin(t/150+z.x)*3,0,7);g.fill();g.globalAlpha=1;g.fillStyle='#bfffd8';g.font='700 12px Georgia,serif';g.textAlign='center';g.fillText('¡LIBRE!',z.x,z.y+48)}drawStoryVillager(z.kind||[0,0],z.x,z.y+Math.sin(t/260+z.x)*(z.ok?4:1),vh,t);g.restore()});
  if(S.cur.esc){g.fillStyle='rgba(255,90,20,.12)';g.fillRect(0,TOP,S.front,H-TOP);
   S.fire.forEach(f=>{const a=Math.min(1,(f.life-(t-f.t0))/700);g.save();g.globalAlpha=a;const q=g.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r);q.addColorStop(0,'rgba(255,230,120,.95)');q.addColorStop(.5,'rgba(255,100,20,.6)');q.addColorStop(1,'rgba(200,30,0,0)');g.fillStyle=q;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill();em('🔥',f.x,f.y-4+Math.sin(t/90+f.x)*2,f.r*.9);g.restore()});
   g.save();g.shadowColor='#7dffb0';g.shadowBlur=24;g.fillStyle='rgba(125,255,176,.18)';g.fillRect(W-95,TOP,95,H-TOP);em('🚪',W-48,H/2,52);g.restore();g.fillStyle='#bfffd8';g.font='700 14px Georgia,serif';g.textAlign='center';g.fillText('SALIDA',W-48,H/2+44)}}
@@ -1186,6 +1191,7 @@ function publishLobby(){const rows=roster();renderLobby(rows);NET.conns.forEach(
 NET.publishLobby=publishLobby;NET.renderLobby=renderLobby;
 function upd(){const e=document.getElementById('net');if(e){const st=NET.err?'⚠ '+NET.err:NET.open?'✅ Sala abierta: tus amigos ya pueden unirse':'⏳ Abriendo la sala…';e.textContent=st+' · Código: '+S.code+' · Conectados: '+(1+NET.conns.length)}publishLobby()}
 function send(c,o){try{if(c&&c.open)c.send(JSON.stringify(o))}catch(e){}}
+ function onlineHint(){if(location.protocol==='file:')return'Has abierto el juego como archivo. Para online usa la URL https:// de GitHub Pages o un servidor local.';if(!navigator.onLine)return'Este dispositivo aparece sin conexión a internet.';if(typeof Peer==='undefined')return'PeerJS no se ha cargado. Desactiva bloqueadores o prueba otra red.';return''}
 /* Servidores ICE: STUN + TURN (relevo) para que funcione aunque algún jugador esté tras un NAT estricto.
    Si el TURN público deja de funcionar, crea una cuenta gratis en metered.ca o Cloudflare y cambia aquí host/usuario/clave. */
 const ALDORIA_ICE={config:{iceServers:[
@@ -1197,7 +1203,7 @@ const ALDORIA_ICE={config:{iceServers:[
 ],iceCandidatePoolSize:4}};
 function hostOpen(){
  if(NET.peer&&NET.code===S.code)return;NET.err=null;NET.open=false;
- if(typeof Peer==='undefined'){NET.err='No se pudo cargar PeerJS (¿sin internet?).';upd();return}
+ const hint=onlineHint();if(hint){NET.err=hint;upd();return}
  try{NET.peer&&NET.peer.destroy()}catch(e){}
  NET.role='host';NET.conns=[];NET.started=false;NET.code=S.code;
  const pr=NET.peer=new Peer('aldoria-'+S.code,ALDORIA_ICE);
@@ -1232,11 +1238,12 @@ function chooser(code){panel.innerHTML='<h1>Aldoria: Reino de Sombras</h1><p cla
  const gd=document.getElementById('cg');CH.forEach((c,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML='<span class="em">'+AV[i]+'</span><b>'+c.n+'</b><small>'+c.st+'</small><i>'+(c.mel?'⚔ Cuerpo a cuerpo':'➶ A distancia')+'<br>Poder: '+c.pw+'</i>';b.onclick=()=>{[...gd.children].forEach((x,k)=>x.classList.toggle('on',k===i));sel[0]=i;send(NET.conn,{t:'pick',c:i});say('✅ Jugador conectado: has elegido <b>'+c.n+'</b>. El anfitrión verá tu elección junto a tu número de jugador. Esperando…')};gd.appendChild(b)});
  say('Conectado ✅. Elige tu personaje (si no eliges, te tocará uno al azar).')}
 function join(code,n){n=n||1;
- if(typeof Peer==='undefined'){say('No se pudo cargar PeerJS (¿sin internet?).');return}
+ const hint=onlineHint();if(hint){say('⚠ '+hint);return}
  say('Conectando…');const pr=NET.peer=new Peer(undefined,ALDORIA_ICE);NET.role='guest';if(n===1)setTimeout(()=>{if(!ready&&!(NET.conn&&NET.conn.open)&&!NET.peer.destroyed)say('No se pudo conectar. Revisa el código, que el anfitrión siga en la pantalla de la sala, y prueba sin VPN o con otra red (wifi o datos).')},40000);
  pr.on('error',e=>{if(['server-error','network','socket-error','socket-closed'].includes(e.type)){if(n<5){say('El servidor está ocupado, reintentando ('+n+'/5)…');try{pr.destroy()}catch(x){}setTimeout(()=>join(code,n+1),2500)}else say('No se pudo llegar al servidor de PeerJS. Tu red puede estar bloqueándolo (datos móviles, wifi de colegio o trabajo, VPN o antivirus). Prueba con otra conexión.')}else say(e.type==='peer-unavailable'?'No existe ninguna sala con ese código.':'Error de conexión: '+e.type)});
  pr.on('open',()=>{const c=NET.conn=pr.connect('aldoria-'+code);
   c.on('open',()=>chooser(code));
+  c.on('error',e=>say('No se pudo abrir el canal con la sala. Comprueba que el anfitrión siga dentro y que ambos uséis la misma URL.'));
   c.on('data',d=>{let m;try{m=JSON.parse(d)}catch(e){return}if(m.t==='lobby'){NET.cnt=m.n;if(Array.isArray(m.rows))renderLobby(m.rows)}else if(m.t==='wait')say('🎮 El anfitrión está eligiendo su personaje… ¡la partida va a empezar!');else if(m.t==='full')say('La sala está llena o la partida ya empezó.');else if(m.t==='s')apply(m)});
   c.on('close',()=>{if(ready){alert('El anfitrión se desconectó.');location.reload()}else say('Se cerró la conexión.')})})}
 /* ---- pantallas ---- */
