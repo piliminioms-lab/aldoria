@@ -1175,12 +1175,21 @@ function publishLobby(){const rows=roster();renderLobby(rows);NET.conns.forEach(
 NET.publishLobby=publishLobby;NET.renderLobby=renderLobby;
 function upd(){const e=document.getElementById('net');if(e){const st=NET.err?'⚠ '+NET.err:NET.open?'✅ Sala abierta: tus amigos ya pueden unirse':'⏳ Abriendo la sala…';e.textContent=st+' · Código: '+S.code+' · Conectados: '+(1+NET.conns.length)}publishLobby()}
 function send(c,o){try{if(c&&c.open)c.send(JSON.stringify(o))}catch(e){}}
+/* Servidores ICE: STUN + TURN (relevo) para que funcione aunque algún jugador esté tras un NAT estricto.
+   Si el TURN público deja de funcionar, crea una cuenta gratis en metered.ca o Cloudflare y cambia aquí host/usuario/clave. */
+const ALDORIA_ICE={config:{iceServers:[
+ {urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},
+ {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turns:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
+],iceCandidatePoolSize:4}};
 function hostOpen(){
  if(NET.peer&&NET.code===S.code)return;NET.err=null;NET.open=false;
  if(typeof Peer==='undefined'){NET.err='No se pudo cargar PeerJS (¿sin internet?).';upd();return}
  try{NET.peer&&NET.peer.destroy()}catch(e){}
  NET.role='host';NET.conns=[];NET.started=false;NET.code=S.code;
- const pr=NET.peer=new Peer('aldoria-'+S.code);
+ const pr=NET.peer=new Peer('aldoria-'+S.code,ALDORIA_ICE);
  pr.on('open',()=>{NET.open=true;NET.err=null;upd()});pr.on('disconnected',()=>{NET.open=false;NET.err='Se perdió la conexión con el servidor de salas. Reintentando…';upd();try{pr.reconnect()}catch(e){}});
  pr.on('error',e=>{if(e.type==='unavailable-id'){S.code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');NET.peer=null;menu()}else{NET.err='Error de conexión ('+e.type+'). Prueba a recargar la página.';upd()}});
  pr.on('connection',c=>{c.on('open',()=>{if(state!=='menu'||NET.started||NET.locked||NET.conns.length>=7){send(c,{t:'full'});setTimeout(()=>c.close(),300);return}
@@ -1213,7 +1222,7 @@ function chooser(code){panel.innerHTML='<h1>Aldoria: Reino de Sombras</h1><p cla
  say('Conectado ✅. Elige tu personaje (si no eliges, te tocará uno al azar).')}
 function join(code,n){n=n||1;
  if(typeof Peer==='undefined'){say('No se pudo cargar PeerJS (¿sin internet?).');return}
- say('Conectando…');const pr=NET.peer=new Peer();NET.role='guest';if(n===1)setTimeout(()=>{if(!ready&&!(NET.conn&&NET.conn.open)&&!NET.peer.destroyed)say('No se pudo conectar. Revisa el código, que el anfitrión siga en la pantalla de la sala, y prueba sin VPN o con otra red (wifi o datos).')},40000);
+ say('Conectando…');const pr=NET.peer=new Peer(undefined,ALDORIA_ICE);NET.role='guest';if(n===1)setTimeout(()=>{if(!ready&&!(NET.conn&&NET.conn.open)&&!NET.peer.destroyed)say('No se pudo conectar. Revisa el código, que el anfitrión siga en la pantalla de la sala, y prueba sin VPN o con otra red (wifi o datos).')},40000);
  pr.on('error',e=>{if(['server-error','network','socket-error','socket-closed'].includes(e.type)){if(n<5){say('El servidor está ocupado, reintentando ('+n+'/5)…');try{pr.destroy()}catch(x){}setTimeout(()=>join(code,n+1),2500)}else say('No se pudo llegar al servidor de PeerJS. Tu red puede estar bloqueándolo (datos móviles, wifi de colegio o trabajo, VPN o antivirus). Prueba con otra conexión.')}else say(e.type==='peer-unavailable'?'No existe ninguna sala con ese código.':'Error de conexión: '+e.type)});
  pr.on('open',()=>{const c=NET.conn=pr.connect('aldoria-'+code);
   c.on('open',()=>chooser(code));
