@@ -25,24 +25,14 @@ function cover(im,t){if(!im||!im.complete||!im.naturalWidth)return false;
  const w=im.naturalWidth*scale,h=im.naturalHeight*scale;
  g.imageSmoothingEnabled=true;g.drawImage(im,(W-w)/2+Math.sin(t/5200)*3,(H-h)/2,w,h);return true;
 }
-const SETTING_SOURCES={"kingdom": "./assets/kingdom.webp", "library": "./assets/castle-room-01.png", "dungeon": "./assets/castle-room-11.png", "throne": "./assets/castle-room-00.png"};
-const CASTLE_ROOM_SOURCES={
-  4:'./assets/castle-room-00.png',
-  5:'./assets/castle-room-01.png',
-  6:'./assets/castle-room-09.png',
-  7:'./assets/castle-room-11.png',
-  8:'./assets/castle-room-08.png',
-  9:'./assets/castle-room-13.png'
-};
+const SETTING_SOURCES={"kingdom": "./assets/kingdom.webp", "library": "./assets/library.webp", "dungeon": "./assets/dungeon.webp", "throne": "./assets/throne.webp"};
 const settings={};
 Object.entries(SETTING_SOURCES).forEach(([name,src])=>{const im=new Image();im.src=src;settings[name]=im});
-const castleRooms={};
-Object.entries(CASTLE_ROOM_SOURCES).forEach(([stage,src])=>{const im=new Image();im.src=src;castleRooms[stage]=im});
 window.ALDORIA_SETTINGS=settings;
 window.drawAldoriaTerrain=function(t){
  const bi=S.cur.th;
- const interior=bi===4?(castleRooms[S.i]|| (S.cur.n.includes('Biblioteca')?settings.library:S.cur.cit?settings.dungeon:S.cur.wiz===1?settings.throne:null)):null;
- return cover(interior|| (bi===0?FOR:worlds[bi]),t);
+ const interior=bi===4?(S.cur.n.includes('Biblioteca')?'library':S.cur.cit?'dungeon':S.cur.wiz===1?'throne':null):null;
+ return cover(interior?settings[interior]:bi===0?FOR:worlds[bi],t);
 };
 window.drawAldoriaSetting=function(scene,bi,t){
  const setting=scene&&scene.setting||'terrain';
