@@ -489,7 +489,7 @@ function update(dt){
   if(t<p.dash)E.slice().forEach(e=>{if(Math.hypot(e.x-p.x,e.y-p.y)<e.r+p.r+4){e.hp-=7*k*cm();if(e.hp<=0)killE(e)}});
  });
  // spawn
- if(t>banner&&queue>0&&E.length<18&&t>spawnT){spawn();spawnT=t+Math.max(250,850-lv*45)}
+ if(t>banner&&queue>0&&E.length<14+lv*2&&t>spawnT){spawn();spawnT=t+Math.max(200,800-lv*70)}
  // enemies
  if(MZ)flow();
  E.slice().forEach(e=>{
@@ -761,12 +761,12 @@ const CTL=[{u:'w',d:'s',l:'a',r:'d',a:'f',p:'g'},{u:'arrowup',d:'arrowdown',l:'a
 const PC=['#4cc9f0','#ff6b9a','#ffd166','#9be564','#c77dff','#ff9f5a','#5eead4','#f87171'];
 Object.assign(T,{skel:{e:'💀',em:'💀',hp:40,sp:1.25,r:15,dmg:11},ghost:{e:'👻',em:'👻',hp:22,sp:1.9,r:14,dmg:9},zombi:{e:'🧟',em:'🧟',hp:75,sp:.8,r:17,dmg:14},garg:{e:'🗿',em:'🗿',hp:130,sp:.85,r:22,dmg:18},knight:{e:'🛡️',em:'🛡️',hp:60,sp:1.1,r:16,dmg:13,shoot:1},spiderling:{e:'🕷️',em:'🕷️',hp:28,sp:1.4,r:13,dmg:9},bandit:{e:'🥷',em:'🥷',hp:48,sp:1.25,r:16,dmg:12},scorpionling:{e:'🦂',em:'🦂',hp:38,sp:1.35,r:14,dmg:11},wolf:{e:'🐺',em:'🐺',hp:58,sp:1.45,r:17,dmg:15},icegolem:{e:'🧊',em:'🧊',hp:105,sp:.72,r:22,dmg:19},fireimp:{e:'👹',em:'👹',hp:42,sp:1.5,r:15,dmg:13},ashbrute:{e:'👹',em:'👹',hp:110,sp:.8,r:22,dmg:20}});
 const ST=[
-{n:'Bosque Umbrío',th:0,cnt:8,pool:['spiderling','slime'],vil:{n:'Araña Reina',em:'🕷️',hp:430,sp:.95,r:34,dmg:22},sub:'La Araña Reina teje su red entre los árboles'},
-{n:'Aldea de las Dunas',th:1,cnt:11,pool:['bandit','scorpionling'],vil:{n:'Rey Escorpión',em:'🦂',hp:520,sp:1,r:34,dmg:24},sub:'El Rey Escorpión asedia a los aldeanos'},
-{n:'Pueblo de la Ventisca',th:2,cnt:14,pool:['wolf','icegolem'],vil:{n:'Lobo Alfa',em:'🐺',hp:600,sp:1.25,r:32,dmg:26},sub:'El Lobo Alfa manda en la nieve'},
-{n:'Aldea del Volcán',th:3,cnt:17,pool:['fireimp','ashbrute'],vil:{n:'Dragón de Ceniza',em:'🐲',hp:740,sp:.9,r:40,dmg:28},sub:'El Dragón de Ceniza guarda el paso al castillo'},
+{n:'Bosque Umbrío',th:0,cnt:16,pool:['spiderling','slime'],vil:{n:'Araña Reina',em:'🕷️',hp:600,sp:.95,r:34,dmg:26},sub:'La Araña Reina teje su red entre los árboles'},
+{n:'Aldea de las Dunas',th:1,cnt:22,pool:['bandit','scorpionling'],vil:{n:'Rey Escorpión',em:'🦂',hp:760,sp:1,r:34,dmg:30},sub:'El Rey Escorpión asedia a los aldeanos'},
+{n:'Pueblo de la Ventisca',th:2,cnt:28,pool:['wolf','icegolem'],vil:{n:'Lobo Alfa',em:'🐺',hp:920,sp:1.25,r:32,dmg:34},sub:'El Lobo Alfa manda en la nieve'},
+{n:'Aldea del Volcán',th:3,cnt:34,pool:['fireimp','ashbrute'],vil:{n:'Dragón de Ceniza',em:'🐲',hp:1150,sp:.9,r:40,dmg:40},sub:'El Dragón de Ceniza guarda el paso al castillo'},
 {n:'Castillo del Brujo',th:4,open:1,cnt:0,pool:['skel','ghost'],roam:1,dark:.14,sub:'Cada uno por su cuenta: encontrad la llave de la mazmorra'},
-{n:'La Mazmorra',th:4,open:1,cnt:20,pool:['skel','ghost','zombi'],cit:5,dark:.32,sub:'Busca a los ciudadanos entre las celdas y derrota a los guardianes'},
+{n:'La Mazmorra',th:4,open:1,cnt:40,pool:['skel','ghost','zombi'],cit:5,dark:.32,sub:'Busca a los ciudadanos entre las celdas y derrota a los guardianes'},
 {n:'Sala del Trono',th:4,open:1,cnt:0,pool:['ghost','skel'],wiz:1,sub:'El Brujo Oscuro os espera'},
 {n:'¡El castillo arde!',th:3,open:1,cnt:0,pool:['ghost'],esc:1,dark:.1,sub:'¡Corred a la salida de la derecha!'},
 {n:'Duelo final',th:0,open:1,cnt:0,pool:['ghost'],wiz:2,dark:.3,sub:'El Brujo, herido, os persigue fuera del castillo'}];
@@ -816,7 +816,7 @@ function start(){
 const _bm=buildMaze;
 buildMaze=function(){R=[];MZ=null;const tree=(x,y,w=34,h=58)=>R.push({x,y,w,h,tree:1});const house=(x,y,w=120,h=82)=>R.push({x,y,w,h,house:1});if(S.cur.th===0){[[18,TOP+26],[180,TOP+82],[805,TOP+30],[890,TOP+110],[90,H-130],[845,H-120]].forEach(([x,y])=>tree(x,y,40,74));if(S.i===0){tree(385,TOP+18,32,56);tree(700,H-100,34,62)}}else if(S.cur.th===1){tree(42,H-125,26,48);tree(880,H-130,27,50);if(S.i===1){house(75,TOP+22,132,88);house(756,TOP+18,142,92);house(410,H-128,112,76)}}else if(S.cur.th===2){[[40,TOP+24],[160,TOP+94],[790,TOP+22],[880,TOP+98],[84,H-128],[845,H-130]].forEach(([x,y])=>tree(x,y,38,68));R.push({x:450,y:TOP+36,w:48,h:32})}else if(S.cur.th===3){R.push({x:52,y:TOP+68,w:60,h:48});R.push({x:858,y:TOP+52,w:55,h:44});if(S.i===3){house(86,TOP+18,128,90);house(754,TOP+18,145,92)}}else{R.push({x:86,y:TOP+25,w:42,h:104});R.push({x:826,y:TOP+22,w:48,h:110});R.push({x:265,y:H-140,w:44,h:90});R.push({x:650,y:H-145,w:44,h:94})}};
 function loadStage(i){
- S.i=i;S.cur=ST[i];writeStorySave(i);lv=i+1;E=[];B=[];PK=[];FX=[];R=[];curse=0;shk=0;S.cit=[];S.fire=[];S.front=0;S.vs=false;S.msg=null;S.tf=0;S.fa=0;S.villagePause=false;
+ S.i=i;S.cur=ST[i];writeStorySave(i);lv=i+1;E=[];B=[];PK=[];FX=[];R=[];curse=0;shk=0;S.cit=[];S.fire=[];S.front=0;S.vs=false;S.msg=null;S.tf=0;S.fa=0;
  buildMaze();const c=S.cur,n=S.total;
  queue=c.cnt?Math.ceil(c.cnt*(.65+.35*n)):0;boss=false;spawnT=0;banner=now()+2300;
  const sx=c.esc?60:W*.5,sy=H/2+20;
@@ -863,7 +863,7 @@ function storyCheck(t){const c=S.cur;if(t<banner)return;
  const alive=P.filter(p=>p.alive);
  if(c.cit){S.cit.forEach(z=>{if(!z.ok&&alive.some(p=>Math.hypot(p.x-z.x,p.y-z.y)<28)){z.ok=true;FX.push({x:z.x,y:z.y,r:6,max:40,t:0,c:'#9be7ff',l:20},{x:z.x,y:z.y,tx:'¡Salvado!',c:'#9be7ff',t:0,l:50})}});
   if(S.cit.every(z=>z.ok)&&queue===0&&E.length===0)return win(c.n+' superada: ¡todos libres!')}
- else if(c.vil){if(S.villagePause)return;if(queue===0&&E.length===0&&!S.vs)spawnVillain();else if(S.vs&&E.length===0)return next()}
+ else if(c.vil){if(queue===0&&E.length===0&&!S.vs)spawnVillain();else if(S.vs&&E.length===0)return next()}
  else if(c.wiz===1){const w=S.wizard;
   if(w&&E.includes(w)){if(w.hp<=w.max*.5){S.msg=['¡El castillo arde!','El brujo huye entre las llamas… ¡salid de aquí!'];return next(true)}
    if(t>w.s2){w.s2=t+(w.hp<w.max*.75?1500:2300);const q=srt(w)[0];if(q){const a=Math.atan2(q.y-w.y,q.x-w.x);for(let k=-1;k<=1;k++)shot(w.x,w.y,Math.cos(a+k*.22)*3.6,Math.sin(a+k*.22)*3.6,14,200,'e',7,0)}}
@@ -899,9 +899,9 @@ draw=function(){if(state==='cine'){cineDraw();return}_dr();const t=now();g.fillS
  g.textAlign='right';g.fillStyle='#ffd166';g.font='700 16px Georgia,serif';g.fillText(S.cur.n,W-10,16);g.font='400 14px Georgia,serif';g.fillStyle='#f3ead7';
  const c=S.cur;let ob='Enemigos: '+(E.length+queue);
  if(c.cit)ob='Ciudadanos '+S.cit.filter(z=>z.ok).length+'/'+S.cit.length+' · Guardias '+(E.length+queue);else if(c.vil&&!S.vs)ob='Esbirros: '+(E.length+queue)+' · luego el señor del lugar';else if(c.wiz)ob='Derrota al Brujo';else if(c.esc)ob='¡Todos a la salida!';else if(c.roam&&window.roamObjective)ob=roamObjective();
- if(c.vil&&S.cap)ob+=' · Aldeano '+(S.cap.ok?'✔':'⛓');
+ if(c.vil&&S.cap)ob+=' · '+(S.cap.kt?'Llave 🗝✔':S.cap.ok?'¡Coge la llave 🗝!':'Aldeano ⛓');
  g.fillText(ob,W-10,32);
- if(state==='play'){const h=P.find(p=>!p.ai&&p.alive);if(h){let tg=null;if(c.cit){tg=S.cit.filter(z=>!z.ok).sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y))[0]}else if(c.esc)tg={x:W-48,y:H/2};else if(c.vil&&S.cap&&!S.cap.ok)tg=S.cap;
+ if(state==='play'){const h=P.find(p=>!p.ai&&p.alive);if(h){let tg=null;if(c.cit){tg=S.cit.filter(z=>!z.ok).sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y))[0]}else if(c.esc)tg={x:W-48,y:H/2};else if(c.vil&&S.cap&&!S.cap.kt)tg=S.cap;
   if(tg){const a=Math.atan2(tg.y-h.y,tg.x-h.x);g.save();g.translate(h.x+Math.cos(a)*46,h.y+Math.sin(a)*46);g.rotate(a);g.fillStyle='#ffd166';g.beginPath();g.moveTo(9,0);g.lineTo(-6,-6);g.lineTo(-6,6);g.fill();g.restore()}}
   g.textAlign='left';g.fillStyle='#f2e4c8';g.font='400 13px Georgia,serif';g.fillText(S.mode==='solo'?'Ratón: apuntar · clic izq. atacar · clic der. poder · WASD mover':'J1: WASD · F atacar · G poder · E objetivo'+(S.humans>1?'    J2: flechas · K atacar · L poder · O objetivo':''),10,H-8)}};
 /* ===== CINEMÁTICAS ===== */
@@ -1650,6 +1650,7 @@ const _m4=menu;menu=function(){_m4();if(ms>0&&state==='menu'&&S.mode==='online'&
     if(bi===3){for(let i=0;i<5;i++)flame(80+i*205,H*.64+Math.sin(i)*18,34+(i%2)*14,t+i*80)}
   }
   function actor(a,x,y,sz,t){
+    if(a.keyimg&&window.drawKeyImg){drawKeyImg(x,y,sz*1.6,t,1);return}
     if(a.rescued){const rs=S.rescued||[],pr=Math.min(1,t/1800),n=P.length,gp=Math.min(110*.82,330/Math.max(1,n)),x0=x-W*.22+W*.28*pr-((n-1)/2)*gp-50;rs.forEach((v,i)=>drawVillager(v,x0-i*44,Math.min(H*.70,Math.max(y,H*.64)),84,t+i*90,false));return}
     if(a.pixel){
       const boss=String(a.pixel).startsWith('v_');
